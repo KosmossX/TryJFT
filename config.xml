@@ -18,4 +18,5 @@
     <preference name="StatusBarOverlaysWebView" value="false" />
     <preference name="StatusBarBackgroundColor" value="#1e293b" />
 
+    <icon src="res/asanomiclass.png" />
 </widget>
