@@ -5,7 +5,7 @@
 ‎    <author email="admin@asanomi.my.id" href="https://asanomi.my.id">Assanomi Class</author>
 
     <content src="index.html" />
-    <allow-navigation href="https://asanomi.my.id*" />
+    <allow-navigation href="*" />
     <access origin="*" />
 
     <allow-intent href="http://*/*" />

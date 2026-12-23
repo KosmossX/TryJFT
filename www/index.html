@@ -1,4 +1,3 @@
-cat << 'EOF' > ~/TryJFT/www/index.html
 <!DOCTYPE html>
 <html lang="id">
 <head>
@@ -13,7 +12,7 @@ cat << 'EOF' > ~/TryJFT/www/index.html
     }
 
     body {
-      background-color: #1e293b; /* Sesuaikan warna latar belakang dengan tema web Anda */
+      background-color: #1e293b;
       height: 100vh;
       width: 100vw;
       display: flex;
@@ -56,33 +55,18 @@ cat << 'EOF' > ~/TryJFT/www/index.html
       animation: fadeInText 0.8s ease forwards 0.7s;
     }
 
-    /* Animasi Logo Muncul & Membesar Halus */
     @keyframes logoEntrance {
-      0% {
-        opacity: 0;
-        transform: scale(0.6) translateY(15px);
-      }
-      100% {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-      }
+      0% { opacity: 0; transform: scale(0.6) translateY(15px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
     }
 
-    /* Animasi Denyut Cahaya Halus */
     @keyframes pulseGlow {
-      0%, 100% {
-        transform: scale(1);
-      }
-      50% {
-        transform: scale(1.04);
-      }
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
     }
 
-    /* Animasi Teks Muncul */
     @keyframes fadeInText {
-      to {
-        opacity: 1;
-      }
+      to { opacity: 1; }
     }
   </style>
 </head>
@@ -94,15 +78,25 @@ cat << 'EOF' > ~/TryJFT/www/index.html
     <div class="app-subtitle">Assanomi Class</div>
   </div>
 
+  <!-- Wajib muat cordova.js agar plugin InAppBrowser & tombol Back aktif -->
+  <script src="cordova.js"></script>
   <script>
-    // Setelah animasi berjalan 2.2 detik, arahkan ke website utama
-    setTimeout(() => {
-      window.location.replace("https://asanomi.my.id");
-    }, 2200);
+    document.addEventListener('deviceready', function () {
+      setTimeout(function () {
+        // Buka website di dalam WebView penuh tanpa address bar & dukung tombol Back
+        var ref = cordova.InAppBrowser.open(
+          'https://asanomi.my.id',
+          '_blank',
+          'location=no,zoom=no,hardwareback=yes,toolbar=no,disallowoverscroll=yes'
+        );
+
+        // Jika pengguna menekan tombol Back di halaman paling awal (menutup WebView), keluar dari aplikasi
+        ref.addEventListener('exit', function () {
+          navigator.app.exitApp();
+        });
+      }, 2200);
+    }, false);
   </script>
 
 </body>
 </html>
-EOF
-
-
