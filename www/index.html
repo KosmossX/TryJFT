@@ -78,19 +78,16 @@
     <div class="app-subtitle">Assanomi Class</div>
   </div>
 
-  <!-- Wajib muat cordova.js agar plugin InAppBrowser & tombol Back aktif -->
   <script src="cordova.js"></script>
   <script>
     document.addEventListener('deviceready', function () {
       setTimeout(function () {
-        // Buka website di dalam WebView penuh tanpa address bar & dukung tombol Back
         var ref = cordova.InAppBrowser.open(
           'https://asanomi.my.id',
           '_blank',
           'location=no,zoom=no,hardwareback=yes,toolbar=no,disallowoverscroll=yes'
         );
 
-        // Jika pengguna menekan tombol Back di halaman paling awal (menutup WebView), keluar dari aplikasi
         ref.addEventListener('exit', function () {
           navigator.app.exitApp();
         });
