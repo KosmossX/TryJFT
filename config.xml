@@ -2,18 +2,26 @@
 <widget id="id.my.asanomi.tryjft" version="1.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
     <name>Try JFT</name>
     <description>Aplikasi Latihan Soal JFT CBT</description>
-‎    <author email="admin@asanomi.my.id" href="https://asanomi.my.id">Assanomi Class</author>
+    <author email="admin@asanomi.my.id" href="https://asanomi.my.id">Assanomi Class</author>
 
     <content src="index.html" />
+
+    <!-- Kunci semua halaman web agar tetap terbuka di dalam APK, bukan Chrome -->
     <allow-navigation href="*" />
     <access origin="*" />
 
-    <allow-intent href="http://*/*" />
-    <allow-intent href="https://*/*" />
+    <!-- Hanya izinkan buka aplikasi luar khusus untuk WhatsApp -->
     <allow-intent href="whatsapp:*" />
 
+    <!-- Pengaturan header agar tidak tertabrak kamera depan & status bar -->
     <preference name="StatusBarOverlaysWebView" value="false" />
     <preference name="StatusBarBackgroundColor" value="#1e293b" />
 
+    <!-- Ganti logo robot Cordova bawaan Android 12+ dengan logo Assanomi Class -->
+    <preference name="AndroidWindowSplashScreenAnimatedIcon" value="res/asanomiclass.png" />
+    <preference name="AndroidWindowSplashScreenBackground" value="#1e293b" />
+    <preference name="SplashScreenDelay" value="500" />
+
+    <!-- Ikon aplikasi -->
     <icon src="res/asanomiclass.png" />
 </widget>
