@@ -18,7 +18,6 @@
     <preference name="StatusBarBackgroundColor" value="#1e293b" />
 
     <!-- Ganti logo robot Cordova bawaan Android 12+ dengan logo Assanomi Class -->
-    <preference name="AndroidWindowSplashScreenAnimatedIcon" value="res/asanomiclass.png" />
     <preference name="AndroidWindowSplashScreenBackground" value="#1e293b" />
     <preference name="SplashScreenDelay" value="0" />
 
