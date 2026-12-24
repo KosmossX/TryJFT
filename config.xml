@@ -20,7 +20,7 @@
     <!-- Ganti logo robot Cordova bawaan Android 12+ dengan logo Assanomi Class -->
     <preference name="AndroidWindowSplashScreenAnimatedIcon" value="res/asanomiclass.png" />
     <preference name="AndroidWindowSplashScreenBackground" value="#1e293b" />
-    <preference name="SplashScreenDelay" value="500" />
+    <preference name="SplashScreenDelay" value="0" />
 
     <!-- Ikon aplikasi -->
     <icon src="res/asanomiclass.png" />
